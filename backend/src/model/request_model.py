@@ -1,12 +1,11 @@
 import enum
+import uuid
 from datetime import datetime
 from typing import Optional
-from uuid import uuid4
 from sqlalchemy import String, Text, DateTime, func, Enum as SQLEnum
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-class Base(DeclarativeBase):
-    pass
+from core import Base
 
 class RequestStatus(str, enum.Enum):
     NEW = "new"
@@ -18,7 +17,7 @@ class RequestStatus(str, enum.Enum):
 class Request(Base):
     __tablename__ = "requests"
 
-    id: Mapped[uuid4] = mapped_column(primary_key=True, autoincrement=True)
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     phone: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)

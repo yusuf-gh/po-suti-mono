@@ -1,4 +1,5 @@
 FROM python:3.14-slim
+ENV PYTHONPATH=/app/src
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 ENV UV_PROJECT_ENVIRONMENT="/opt/venv"

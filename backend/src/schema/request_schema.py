@@ -1,5 +1,7 @@
 from datetime import datetime
 from typing import Optional
+from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict
 from model import RequestStatus
 
@@ -12,13 +14,9 @@ class RequestBase(BaseModel):
 class RequestCreate(RequestBase):
     pass
 
-class RequestUpdateStatus(BaseModel):
-    status: Optional[RequestStatus] = None
 
 class RequestResponse(RequestBase):
-    id: str
-    name:str
-    description: str
+    id: UUID
     status: RequestStatus
     created_at: datetime
     updated_at: datetime
